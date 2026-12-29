@@ -40,6 +40,10 @@ jobs:
         working-directory: ChessOverlay
         run: gradle wrapper --gradle-version 8.9
 
+      - name: Build debug APK to generate signing key
+        working-directory: ChessOverlay
+        run: ./gradlew assembleDebug --stacktrace
+
       - name: Build release APK
         working-directory: ChessOverlay
         run: ./gradlew assembleRelease --stacktrace
